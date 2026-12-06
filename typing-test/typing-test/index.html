@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Typing speed test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Typing speed test</h1>
+  <p class="sub">Pick a length, click the text, and start typing. The clock starts on your first key.</p>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Test length" id="seg">
+      <button data-t="15" aria-pressed="false">15 s</button>
+      <button data-t="30" aria-pressed="true">30 s</button>
+      <button data-t="60" aria-pressed="false">60 s</button>
+    </div>
+    <div class="stats" aria-live="off">
+      <div class="stat"><b id="time">30</b><span>seconds left</span></div>
+      <div class="stat"><b id="wpm">0</b><span>words per minute</span></div>
+      <div class="stat"><b id="acc">100%</b><span>accuracy</span></div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div id="text" aria-label="Text to type"></div>
+    <label class="sr" for="inp">Type here</label>
+    <textarea id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+  </div>
+  <p class="hint"><span>Press Esc to restart with new text.</span><span id="best">Best: none yet</span></p>
+
+  <section class="result" id="result" aria-live="polite">
+    <h2 id="rtitle">Time’s up</h2>
+    <div class="grid">
+      <div><b id="rw">0</b><span>words per minute</span></div>
+      <div><b id="ra">0%</b><span>accuracy</span></div>
+      <div><b id="rc">0</b><span>correct characters</span></div>
+      <div><b id="re">0</b><span>mistakes</span></div>
+    </div>
+    <p class="msg" id="rmsg"></p>
+    <button class="btn" id="again">Try again</button>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
